@@ -1,0 +1,559 @@
+<script>
+
+const ICON_MAP={"drep":"squat","squat":"squat","leg press":"squat","kliky":"pushup","bench":"pushup","incline":"pushup","dips":"pushup","mrtvy":"deadlift","deadlift":"deadlift","rumunsky":"deadlift","farmer":"deadlift","pritahy":"pullup","stahovani":"pullup","kladka":"pullup","tlak":"press","press":"press","raises":"press","veslovani":"row","row":"row","vypady":"lunge","lunge":"lunge","plank":"plank","dead bug":"plank","hip thrust":"hipthrust","glute":"hipthrust","lytka":"hipthrust","biceps":"curl","triceps":"curl","zdvih":"curl"};
+const ICONS={
+squat:`<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="8" r="5" fill="#3ddc84"/><line x1="24" y1="13" x2="24" y2="28" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="20" x2="14" y2="26" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="20" x2="34" y2="26" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="28" x2="16" y2="40" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="28" x2="32" y2="40" stroke="#3ddc84" stroke-width="2.5"/></svg>`,
+pushup:`<svg viewBox="0 0 48 48" fill="none"><circle cx="38" cy="10" r="5" fill="#3ddc84"/><line x1="33" y1="13" x2="20" y2="22" stroke="#3ddc84" stroke-width="2.5"/><line x1="20" y1="22" x2="10" y2="22" stroke="#3ddc84" stroke-width="2.5"/><line x1="20" y1="22" x2="14" y2="36" stroke="#3ddc84" stroke-width="2.5"/><line x1="20" y1="22" x2="26" y2="36" stroke="#3ddc84" stroke-width="2.5"/></svg>`,
+deadlift:`<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="6" r="5" fill="#3ddc84"/><line x1="24" y1="11" x2="24" y2="26" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="16" x2="12" y2="22" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="16" x2="36" y2="22" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="26" x2="18" y2="40" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="26" x2="30" y2="40" stroke="#3ddc84" stroke-width="2.5"/></svg>`,
+pullup:`<svg viewBox="0 0 48 48" fill="none"><line x1="6" y1="6" x2="42" y2="6" stroke="#3ddc84" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="16" r="5" fill="#3ddc84"/><line x1="24" y1="21" x2="24" y2="32" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="25" x2="14" y2="30" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="25" x2="34" y2="30" stroke="#3ddc84" stroke-width="2.5"/></svg>`,
+press:`<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="10" r="5" fill="#3ddc84"/><line x1="24" y1="15" x2="24" y2="30" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="18" x2="10" y2="12" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="18" x2="38" y2="12" stroke="#3ddc84" stroke-width="2.5"/><line x1="6" y1="12" x2="10" y2="12" stroke="#3ddc84" stroke-width="3" stroke-linecap="round"/><line x1="38" y1="12" x2="42" y2="12" stroke="#3ddc84" stroke-width="3" stroke-linecap="round"/></svg>`,
+row:`<svg viewBox="0 0 48 48" fill="none"><circle cx="36" cy="8" r="5" fill="#3ddc84"/><line x1="32" y1="11" x2="22" y2="22" stroke="#3ddc84" stroke-width="2.5"/><line x1="22" y1="22" x2="8" y2="18" stroke="#3ddc84" stroke-width="2.5"/><line x1="22" y1="22" x2="22" y2="34" stroke="#3ddc84" stroke-width="2.5"/></svg>`,
+lunge:`<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="6" r="5" fill="#3ddc84"/><line x1="24" y1="11" x2="24" y2="24" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="24" x2="14" y2="38" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="24" x2="34" y2="32" stroke="#3ddc84" stroke-width="2.5"/><line x1="34" y1="32" x2="34" y2="44" stroke="#3ddc84" stroke-width="2.5"/></svg>`,
+plank:`<svg viewBox="0 0 48 48" fill="none"><circle cx="40" cy="14" r="5" fill="#3ddc84"/><line x1="35" y1="16" x2="8" y2="28" stroke="#3ddc84" stroke-width="2.5"/><line x1="8" y1="28" x2="8" y2="40" stroke="#3ddc84" stroke-width="2.5"/></svg>`,
+hipthrust:`<svg viewBox="0 0 48 48" fill="none"><circle cx="10" cy="16" r="5" fill="#3ddc84"/><line x1="14" y1="18" x2="28" y2="18" stroke="#3ddc84" stroke-width="2.5"/><line x1="28" y1="18" x2="36" y2="26" stroke="#3ddc84" stroke-width="2.5"/><line x1="36" y1="26" x2="28" y2="38" stroke="#3ddc84" stroke-width="2.5"/></svg>`,
+curl:`<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="8" r="5" fill="#3ddc84"/><line x1="24" y1="13" x2="24" y2="26" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="26" x2="17" y2="40" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="26" x2="31" y2="40" stroke="#3ddc84" stroke-width="2.5"/></svg>`,
+default:`<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="8" r="5" fill="#3ddc84"/><line x1="24" y1="13" x2="24" y2="28" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="18" x2="14" y2="24" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="18" x2="34" y2="24" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="28" x2="17" y2="42" stroke="#3ddc84" stroke-width="2.5"/><line x1="24" y1="28" x2="31" y2="42" stroke="#3ddc84" stroke-width="2.5"/></svg>`
+};
+function getIcon(name){var n=(name||'').toLowerCase();for(var k in ICON_MAP){if(n.indexOf(k)>=0)return ICONS[ICON_MAP[k]]||ICONS.default;}return ICONS.default;}
+
+const EX_INFO = {
+  "Dřep s vlastní vahou":{muscle:"Kvadricepsy, hýždě",desc:"Základní cvik pro rozvoj svalů dolní části těla.",steps:["Postav se na šířku ramen, špičky mírně ven.","Pomalu se sniž jako by ses chtěl posadit.","Kolena tlač ven – nepovolují dovnitř.","Záda rovná, hrudník vzpřímený.","Stoupni zpět do stoje."],tips:"Pata zůstává celou dobu na zemi.",video:"https://www.youtube.com/results?search_query=dřep+technika"},
+  "Bench press":{muscle:"Hrudník, triceps, ramena",desc:"Základní tlakový cvik pro horní část těla.",steps:["Lehni si na lavičku, chodidla pevně na zemi.","Uchop činku na šířku ramen.","Pomalu spusť osu na hrudník – lokte pod 45°.","Zatlač osu od hrudníku nahoru.","V horní poloze nepropínej lokty úplně."],tips:"Lopatky stáhni k sobě a drž přitisknuté k lavičce.",video:"https://www.youtube.com/results?search_query=bench+press+technika"},
+  "Bench press / kliky na vyvýšení":{muscle:"Hrudník, triceps",desc:"Kliky na vyvýšené podložce napodobují bench press.",steps:["Polož ruce na vyvýšenou plochu.","Tělo v přímé linii od hlavy po paty.","Pokrč lokty a sniž hrudník k podložce.","Zpět do výchozí polohy."],tips:"Čím výš podložka, tím snazší cvik.",video:"https://www.youtube.com/results?search_query=kliky+na+vyvýšení"},
+  "Přítahy TRX nebo posilovací gumy":{muscle:"Záda, biceps",desc:"Tahový cvik pro záda – alternativa k přítahům na hrazdě.",steps:["Uchop popruhy TRX, tělo natažené šikmo.","Přitáhni hrudník k rukám, lopatky k sobě.","Lokty podél těla.","Kontrolovaně vrať."],tips:"Čím více je tělo nakloněno, tím je cvik těžší.",video:"https://www.youtube.com/results?search_query=TRX+přítahy"},
+  "Rumunský mrtvý tah":{muscle:"Hamstringy, hýždě, záda",desc:"Vynikající cvik pro zadní řetězec těla.",steps:["Postav se s činkou před stehny.","Mírně pokrč kolena a drž je v poloze.","Předkloň trup (rovná záda!).","Cíti protažení v hamstrinzích.","Propni kyčle a vrať se do stoje."],tips:"Záda rovná po celou dobu. Pohyb z kyčlí, ne z kolen.",video:"https://www.youtube.com/results?search_query=rumunský+mrtvý+tah+technika"},
+  "Plank":{muscle:"Střed těla (core)",desc:"Statický cvik pro posílení středu těla.",steps:["Opři se o předloktí a špičky.","Tělo tvoří přímou linii.","Stáhni břicho a hýždě.","Drž polohu po celou dobu sady."],tips:"Dívej se do podlahy. Hlava je prodloužením páteře.",video:"https://www.youtube.com/results?search_query=plank+správná+technika",isHold:true,holdSeconds:35},
+  "Leg press":{muscle:"Kvadricepsy, hýždě",desc:"Strojový cvik pro dolní části těla.",steps:["Sedni do přístroje, chodidla na plošinu.","Uvolni zarážky.","Pokrč kolena do pravého úhlu.","Vytlač plošinu zpět."],tips:"Výše chodidla = více hýždě, níže = více kvadricepsy.",video:"https://www.youtube.com/results?search_query=leg+press+technika"},
+  "Tlak nad hlavu s jednoručkami":{muscle:"Ramena, triceps",desc:"Tlakový cvik pro deltový sval a triceps.",steps:["Jednoručky v úrovni ramen, dlaně vpřed.","Zatlač jednoručky nad hlavu.","Kontrolovaně spusť zpět.","Záda rovná."],tips:"Nestrkaj hlavu dopředu v horní poloze.",video:"https://www.youtube.com/results?search_query=overhead+press+jednoručky"},
+  "Stahování kladky":{muscle:"Záda (lat), biceps",desc:"Strojový tahový cvik pro záda.",steps:["Sedni, stehna pod opěrkou.","Uchop hrazdu na šířku ramen.","Tahem stáhni hrazdu k hrudníku.","Kontrolovaně vrať hrazdu nahoru."],tips:"Nepředkloň se příliš dozadu.",video:"https://www.youtube.com/results?search_query=stahování+kladky+technika"},
+  "Hip thrust":{muscle:"Hýždě, hamstringy",desc:"Nejefektivnější cvik pro hýžďové svaly.",steps:["Opři záda o lavičku, závaží na bocích.","Chodidla na šířku ramen.","Zatlač boky nahoru – stehna rovnoběžně se zemí.","Stáhni hýždě, drž 1 s.","Kontrolovaně spusť."],tips:"Brada ke hrudi, abysi nevytahoval krční páteř.",video:"https://www.youtube.com/results?search_query=hip+thrust+technika"},
+  "Farmer walk":{muscle:"Uchopová síla, trapézy, core",desc:"Funkční cvik pro rozvoj síly celého těla.",steps:["Zvedni závaží z podlahy.","Stůj vzpřímeně, ramena vzad.","Chůze na předepsanou vzdálenost.","Záda rovná, core aktivní."],tips:"Neotáčej se s trhnutím.",video:"https://www.youtube.com/results?search_query=farmer+walk+cvik"},
+  "Výpady vzad":{muscle:"Kvadricepsy, hýždě",desc:"Unilaterální cvik pro nohy.",steps:["Stůj vzpřímeně, ruce na bocích.","Velký krok dozadu.","Pokles – přední koleno nad patou.","Odtlač se a vrať do stoje."],tips:"Přední koleno nepřesahuje špičku.",video:"https://www.youtube.com/results?search_query=výpady+vzad+technika"},
+  "Kliky":{muscle:"Hrudník, triceps, ramena",desc:"Klasický cvik s vlastní vahou.",steps:["Ruce na šířku ramen.","Tělo v přímé linii.","Sniž hrudník k zemi.","Odtlač se zpět."],tips:"Lokty pod úhlem 45° k tělu.",video:"https://www.youtube.com/results?search_query=kliky+technika"},
+  "Veslování":{muscle:"Záda, biceps, ramena",desc:"Tahový cvik pro záda.",steps:["Opři se o lavičku, záda rovná.","Přitáhni jednoručku k boku – loket vysoko.","Lopatku stáhni k páteři.","Kontrolovaně spusť."],tips:"Pohyb zahajuj lopatkou, ne paží.",video:"https://www.youtube.com/results?search_query=veslování+jednoručkou+technika"},
+  "Glute bridge":{muscle:"Hýždě, hamstringy",desc:"Základní aktivační cvik pro hýžďové svaly.",steps:["Lehni na záda, chodidla na zemi.","Stáhni hýždě a zvedni boky.","Ramena, boky a kolena v přímce.","Drž 1–2 s, pak spusť."],tips:"Nevytlačuj boky příliš vysoko.",video:"https://www.youtube.com/results?search_query=glute+bridge+technika"},
+  "Dead bug":{muscle:"Hluboké svaly břicha (core)",desc:"Bezpečný cvik pro hluboký stabilizační systém.",steps:["Lehni na záda, paže ke stropu, kolena nad boky.","Přitlač záda k zemi.","Spusť pravou paži a levou nohu.","Vrať a zopakuj na druhou stranu."],tips:"Záda přitisknuta k zemi po celou dobu.",video:"https://www.youtube.com/results?search_query=dead+bug+cvik"},
+  "Přítahy na hrazdě nebo kladce":{muscle:"Záda (lat), biceps",desc:"Král tahových cviků pro záda.",steps:["Uchop hrazdu na šířku ramen nebo širší.","Začni tahem lopatek dolů.","Přitáhni hrudník k hrazdě.","Kontrolovaně zpět do visu."],tips:"Zahajuj stažením lopatek, ne paží.",video:"https://www.youtube.com/results?search_query=přítahy+na+hrazdě+technika"},
+  "Ramena push press":{muscle:"Ramena, triceps, core",desc:"Dynamická varianta tlaku nad hlavu.",steps:["Závaží v úrovni ramen.","Mírně pokrč kolena a prudce propni nahoru.","Dokončit pohyb silou paží.","Kontrolovaně vrať."],tips:"Impuls z nohou je malý – není to dřep.",video:"https://www.youtube.com/results?search_query=push+press+technika"},
+  "Triceps dips":{muscle:"Triceps, hrudník",desc:"Cvik s vlastní vahou pro triceps.",steps:["Ruce za tělo na lavičce, nohy napnuté.","Pokrč lokty a sniž tělo.","Lokty jdou rovně dozadu.","Vrať nahoru silou tricepsu."],tips:"Čím jsou nohy dál, tím je cvik těžší.",video:"https://www.youtube.com/results?search_query=triceps+dips+lavička"},
+  "Biceps zdvih":{muscle:"Biceps",desc:"Izolovaný cvik pro biceps.",steps:["Stůj vzpřímeně, jednoručky u těla.","Pokrč lokty a zdvihni závaží.","Krátce drž v horní poloze.","Kontrolovaně spusť."],tips:"Loket pevně u těla. Pohyb jen v lokti.",video:"https://www.youtube.com/results?search_query=biceps+curl+technika"},
+  "Mrtvý tah":{muscle:"Celý zadní řetězec",desc:"Jeden z nejsilnějších cviků vůbec.",steps:["Chodidla na šířku boků, osa nad špičkami.","Dřepni k ose, záda rovná, hrudník vytažený.","Tahem chodidel do země zvedni osu.","Propni kyčle a kolena zároveň.","Spusť zpět na zem."],tips:"Záda nikdy ohnutá. Neutrální postavení = bezpečnost.",video:"https://www.youtube.com/results?search_query=mrtvý+tah+technika"},
+  "Dřep":{muscle:"Kvadricepsy, hýždě, celé tělo",desc:"Král cviků. Základ silového tréninku.",steps:["Osa na trapézech, úchop širší než ramena.","Chodidla na šířku ramen, špičky ven.","Sniž tělo – kolena sledují špičky.","Stehna rovnoběžně nebo níže.","Odtlač se nahoru."],tips:"Hrudník vzpřímený, záda neutrální.",video:"https://www.youtube.com/results?search_query=dřep+s+osou+technika"},
+  "Výpady":{muscle:"Kvadricepsy, hýždě",desc:"Unilaterální cvik pro nohy.",steps:["Velký krok vpřed.","Sniž zadní koleno k zemi.","Přední koleno max. nad patou.","Odtlač se do stoje."],tips:"Zahajuj pohyb z kyčle, ne z kolena.",video:"https://www.youtube.com/results?search_query=výpady+technika"},
+  "Lýtka":{muscle:"Lýtkové svaly",desc:"Izolovaný cvik pro lýtkové svaly.",steps:["Stůj na hraně schůdku.","Zdvihni se na špičky – plný rozsah.","V horní poloze drž 1 s.","Spusť patu dolů."],tips:"Pomalé tempo = lepší procítění svalu.",video:"https://www.youtube.com/results?search_query=lýtka+cvik+technika"},
+  "Incline bench":{muscle:"Horní hrudník, ramena",desc:"Bench press na šikmé lavičce.",steps:["Nastav lavičku na 30–45°.","Uchop osu na šířku ramen.","Spusť na horní hrudník.","Vytlač osu nahoru."],tips:"Vyšší sklon = více ramena, méně hrudník.",video:"https://www.youtube.com/results?search_query=incline+bench+press+technika"},
+  "Lateral raises":{muscle:"Boční část deltového svalu",desc:"Izolovaný cvik pro šíři ramen.",steps:["Stůj vzpřímeně, jednoručky po bocích.","Zdvihni paže do strany do výšky ramen.","Dlaně směřují dolů.","Kontrolovaně spusť."],tips:"Malý palec mírně dolů = lepší aktivace deltu.",video:"https://www.youtube.com/results?search_query=lateral+raises+technika"},
+  "Triceps":{muscle:"Triceps",desc:"Izolovaný cvik pro triceps.",steps:["Stůj u kladky, uchopi provaz.","Propínej lokty dolů.","Lokte zůstávají u těla.","Kontrolovaně vrať."],tips:"Loket je pevný bod – pohyb jen z předloktí.",video:"https://www.youtube.com/results?search_query=triceps+kladka+technika"},
+  "Biceps":{muscle:"Biceps",desc:"Izolovaný cvik pro biceps.",steps:["Stoj nebo sed, jednoručky u těla.","Flexí lokte zdvihni závaží.","Kontrolovaně spusť."],tips:"Nesupinuj příliš v horní poloze.",video:"https://www.youtube.com/results?search_query=biceps+curl+technika"},
+  "Zadní dřep":{muscle:"Kvadricepsy, hýždě, hamstringy",desc:"Dřep s osou na zádech.",steps:["Osa na trapézech, nohy na šířku ramen.","Pokrč kolena a sniž boky.","Záda rovná, hrudník vzpřímený.","Propni nohy do stoje."],tips:"Váha rovnoměrně přes celé chodidlo.",video:"https://www.youtube.com/results?search_query=zadní+dřep+technika"},
+  "Hamstringy":{muscle:"Hamstringy",desc:"Izolovaný cvik pro hamstringy.",steps:["Lehni do přístroje, kotníky pod váleček.","Pokrč kolena a přitáhni váleček.","Krátce drž.","Kontrolovaně vrať."],tips:"Boky netlačí do lavičky – jen nohy pracují.",video:"https://www.youtube.com/results?search_query=leg+curl+hamstringy"}
+}
+
+function buildDefaultWeeks(n){
+  const PA=[
+    {title:"Den A",sub:"Celé tělo 1",exercises:[{name:"Dřep s vlastní vahou",sets:"3×12"},{name:"Bench press / kliky na vyvýšení",sets:"3×10"},{name:"Přítahy TRX nebo posilovací gumy",sets:"3×12"},{name:"Rumunský mrtvý tah",sets:"3×10"},{name:"Plank",sets:"3×30–40 s"}]},
+    {title:"Den B",sub:"Celé tělo 2",exercises:[{name:"Leg press",sets:"3×12"},{name:"Tlak nad hlavu s jednoručkami",sets:"3×10"},{name:"Stahování kladky",sets:"3×12"},{name:"Hip thrust",sets:"3×12"},{name:"Farmer walk",sets:"3×40 m"}]},
+    {title:"Den C",sub:"Celé tělo 3",exercises:[{name:"Výpady vzad",sets:"3×10 / nohu"},{name:"Kliky",sets:"3×max"},{name:"Veslování",sets:"3×12"},{name:"Glute bridge",sets:"3×15"},{name:"Dead bug",sets:"3×12"}]}
+  ];
+  const PB=[
+    {title:"Den 1",sub:"Horní část těla",exercises:[{name:"Bench press",sets:"4×8"},{name:"Přítahy na hrazdě nebo kladce",sets:"4×8–10"},{name:"Ramena push press",sets:"3×8"},{name:"Triceps dips",sets:"3×10"},{name:"Biceps zdvih",sets:"3×12"}]},
+    {title:"Den 2",sub:"Dolní část těla",exercises:[{name:"Mrtvý tah",sets:"4×6"},{name:"Dřep",sets:"4×8"},{name:"Výpady",sets:"3×12"},{name:"Lýtka",sets:"3×15"}]},
+    {title:"Den 3",sub:"Horní část 2",exercises:[{name:"Incline bench",sets:"4×8"},{name:"Veslování",sets:"4×10"},{name:"Lateral raises",sets:"3×12"},{name:"Triceps",sets:"3×12"},{name:"Biceps",sets:"3×12"}]},
+    {title:"Den 4",sub:"Dolní část 2",exercises:[{name:"Hip thrust",sets:"4×10"},{name:"Leg press",sets:"3×12"},{name:"Zadní dřep",sets:"3×8"},{name:"Hamstringy",sets:"3×12"}]}
+  ];
+  const PC=[
+    {title:"Den 1",sub:"Horní část – supersety",exercises:[{name:"Bench press",sets:"5×5"},{name:"Přítahy na hrazdě nebo kladce",sets:"4×8"},{name:"Incline bench",sets:"4×8"},{name:"Veslování",sets:"4×10"},{name:"Lateral raises",sets:"3×12"}]},
+    {title:"Den 2",sub:"Dolní část – supersety",exercises:[{name:"Dřep",sets:"5×5"},{name:"Mrtvý tah",sets:"4×4"},{name:"Hip thrust",sets:"4×10"},{name:"Výpady",sets:"3×12"},{name:"Hamstringy",sets:"3×12"}]},
+    {title:"Den 3",sub:"Horní část 2",exercises:[{name:"Ramena push press",sets:"4×8"},{name:"Triceps dips",sets:"4×10"},{name:"Biceps zdvih",sets:"3×12"},{name:"Triceps",sets:"3×12"},{name:"Plank",sets:"3×45 s"}]},
+    {title:"Den 4",sub:"Dolní část 2",exercises:[{name:"Zadní dřep",sets:"4×6"},{name:"Leg press",sets:"3×12"},{name:"Lýtka",sets:"3×15"},{name:"Glute bridge",sets:"3×15"}]}
+  ];
+  const EA=[{title:"Chůze",text:"3–5× týdně, 30–60 min. Ideálně 8 000–12 000 kroků."},{title:"Stres management",text:"10 min protahování denně. 1× týdně sauna nebo dechová cvičení."}];
+  const EB=[{title:"Kardio",text:"2× týdně 30–40 min rychlá chůze. 1× volné aktivní cardio."}];
+  const EC=[{title:"Kardio 3× týdně",text:"1× intervaly 10–12 min. 2× střední intenzita."}];
+  const p1=Math.min(4,Math.round(n*0.25)),p2=Math.min(n-p1,Math.round(n*0.5));
+  const cl=o=>JSON.parse(JSON.stringify(o));
+  return Array.from({length:n},(_,i)=>{
+    const w=i+1;
+    let days,extras,phaseName;
+    if(w<=p1){days=cl(PA);extras=cl(EA);phaseName='Začáteční adaptace';}
+    else if(w<=p1+p2){days=cl(PB);extras=cl(EB);phaseName='Budování síly';}
+    else{days=cl(PC);extras=cl(EC);phaseName='Formování postavy';}
+    return{weekNum:w,phaseName,days,extras};
+  });
+}
+
+function buildOriginalPlan(){
+  const cl = o => JSON.parse(JSON.stringify(o));
+
+  // FÁZE 1: Týden 1–4 (Začáteční adaptace – budování návyku)
+  const daysA = [
+    {title:"Den A",sub:"Celé tělo 1",exercises:[
+      {name:"Dřep s vlastní vahou",sets:"3×12"},
+      {name:"Bench press / kliky na vyvýšení",sets:"3×10"},
+      {name:"Přítahy TRX nebo posilovací gumy",sets:"3×12"},
+      {name:"Rumunský mrtvý tah",sets:"3×10"},
+      {name:"Plank",sets:"3×30–40 s"}
+    ]},
+    {title:"Den B",sub:"Celé tělo 2",exercises:[
+      {name:"Leg press",sets:"3×12"},
+      {name:"Tlak nad hlavu s jednoručkami",sets:"3×10"},
+      {name:"Stahování kladky",sets:"3×12"},
+      {name:"Hip thrust",sets:"3×12"},
+      {name:"Farmer walk",sets:"3×40 m"}
+    ]},
+    {title:"Den C",sub:"Celé tělo 3",exercises:[
+      {name:"Výpady vzad",sets:"3×10 / nohu"},
+      {name:"Kliky",sets:"3×max"},
+      {name:"Veslování",sets:"3×12"},
+      {name:"Glute bridge",sets:"3×15"},
+      {name:"Dead bug",sets:"3×12"}
+    ]}
+  ];
+  const extrasA = [
+    {title:"Chůze",text:"3–5× týdně, 30–60 min. Ideálně 8 000–12 000 kroků."},
+    {title:"Stres management",text:"10 min protahování denně. 1× týdně sauna nebo dechová cvičení."}
+  ];
+
+  // FÁZE 2: Týden 5–12 (Pokročilá fáze – budování síly a spalování tuku)
+  const daysB = [
+    {title:"Den 1",sub:"Horní část těla",exercises:[
+      {name:"Bench press",sets:"4×8"},
+      {name:"Přítahy na hrazdě nebo kladce",sets:"4×8–10"},
+      {name:"Ramena push press",sets:"3×8"},
+      {name:"Triceps dips",sets:"3×10"},
+      {name:"Biceps zdvih",sets:"3×12"}
+    ]},
+    {title:"Den 2",sub:"Dolní část těla",exercises:[
+      {name:"Mrtvý tah",sets:"4×6"},
+      {name:"Dřep",sets:"4×8"},
+      {name:"Výpady",sets:"3×12"},
+      {name:"Lýtka",sets:"3×15"}
+    ]},
+    {title:"Den 3",sub:"Horní část 2",exercises:[
+      {name:"Incline bench",sets:"4×8"},
+      {name:"Veslování",sets:"4×10"},
+      {name:"Lateral raises",sets:"3×12"},
+      {name:"Triceps",sets:"3×12"},
+      {name:"Biceps",sets:"3×12"}
+    ]},
+    {title:"Den 4",sub:"Dolní část 2",exercises:[
+      {name:"Hip thrust",sets:"4×10"},
+      {name:"Leg press",sets:"3×12"},
+      {name:"Zadní dřep",sets:"3×8"},
+      {name:"Hamstringy",sets:"3×12"}
+    ]}
+  ];
+  const extrasB = [
+    {title:"Kardio",text:"2× týdně 30–40 min rychlá chůze. 1× volné aktivní cardio (kolo, elipticál, trek)."}
+  ];
+
+  // FÁZE 3: Týden 13–16 (Finální fáze – formování postavy)
+  const daysC = [
+    {title:"Den 1",sub:"Horní část – supersety",exercises:[
+      {name:"Bench press",sets:"5×5"},
+      {name:"Přítahy na hrazdě nebo kladce",sets:"4×8"},
+      {name:"Incline bench",sets:"4×8"},
+      {name:"Veslování",sets:"4×10"},
+      {name:"Lateral raises",sets:"3×12"}
+    ]},
+    {title:"Den 2",sub:"Dolní část – supersety",exercises:[
+      {name:"Dřep",sets:"5×5"},
+      {name:"Mrtvý tah",sets:"4×4"},
+      {name:"Hip thrust",sets:"4×10"},
+      {name:"Výpady",sets:"3×12"},
+      {name:"Hamstringy",sets:"3×12"}
+    ]},
+    {title:"Den 3",sub:"Horní část 2",exercises:[
+      {name:"Ramena push press",sets:"4×8"},
+      {name:"Triceps dips",sets:"4×10"},
+      {name:"Biceps zdvih",sets:"3×12"},
+      {name:"Triceps",sets:"3×12"},
+      {name:"Plank",sets:"3×45 s"}
+    ]},
+    {title:"Den 4",sub:"Dolní část 2",exercises:[
+      {name:"Zadní dřep",sets:"4×6"},
+      {name:"Leg press",sets:"3×12"},
+      {name:"Lýtka",sets:"3×15"},
+      {name:"Glute bridge",sets:"3×15"}
+    ]}
+  ];
+  const extrasC = [
+    {title:"Kardio 3× týdně",text:"1× intervaly 10–12 min. 2× střední intenzita."}
+  ];
+
+  const weeks = [];
+  for(let w=1;w<=16;w++){
+    let days, extras, phaseName;
+    if(w<=4){
+      days=cl(daysA); extras=cl(extrasA); phaseName='Začáteční adaptace';
+    } else if(w<=12){
+      days=cl(daysB); extras=cl(extrasB); phaseName='Budování síly';
+    } else {
+      days=cl(daysC); extras=cl(extrasC); phaseName='Formování postavy';
+    }
+    weeks.push({weekNum:w, phaseName, days, extras});
+  }
+
+  return {
+    id: 'proj_original',
+    name: 'Silový plán 16 týdnů',
+    emoji: '??',
+    weeks,
+    createdAt: new Date().toISOString()
+  };
+}
+
+function loadWeights(pid){return JSON.parse(localStorage.getItem('ft_weights_'+pid)||'{}')}
+function saveWeights(pid,w){localStorage.setItem('ft_weights_'+pid,JSON.stringify(w))}
+
+let projects=loadProjects(),allState=loadState(),currentProjId=null,currentWeekIdx=0,openDays={},sbTab='weeks',mainTab='training';
+
+function sk(pid,w,d){return pid+'_w'+w+'_d'+d}
+function ek(pid,w,d,e){return pid+'_w'+w+'_d'+d+'_e'+e}
+function getState(pid){return allState[pid]||{}}
+function setState(pid,st){allState[pid]=st;saveStateAll(allState)}
+
+function weekPct(pid,weeks,wi){
+  const st=getState(pid),week=weeks[wi];
+  let total=0,done=0;
+  week.days.forEach((day,di)=>day.exercises.forEach((_,ei)=>{total++;if(st[ek(pid,wi,di,ei)])done++;}));
+  return total?Math.round(done/total*100):0;
+}
+
+// Weight key: pid_w_d_ei
+function wk(pid,w,d,ei,si){return 'w_'+pid+'_'+w+'_'+d+'_'+ei+'_s'+(si||0)}
+function getWeight(pid,wi,di,ei,si){const ws=loadWeights(pid);return ws[wk(pid,wi,di,ei,si)]||''}
+function setWeight(pid,wi,di,ei,si,val){const ws=loadWeights(pid);ws[wk(pid,wi,di,ei,si)]=val;saveWeights(pid,ws)}
+// Get last weight used for same exercise name
+function getLastWeight(pid,exName,currentWi){
+  const ws=loadWeights(pid);
+  const proj=projects.find(p=>p.id===pid);
+  if(!proj)return '';
+  for(let wi=currentWi-1;wi>=0;wi--){
+    const week=proj.weeks[wi];
+    for(let di=0;di<week.days.length;di++){
+      for(let ei=0;ei<week.days[di].exercises.length;ei++){
+        if(week.days[di].exercises[ei].name===exName){
+          const v=ws[wk(pid,wi,di,ei,0)]||ws[wk(pid,wi,di,ei,1)]||ws[wk(pid,wi,di,ei,2)]||ws[wk(pid,wi,di,ei,3)];
+          if(v)return v;
+        }
+      }
+    }
+  }
+  return '';
+}
+
+
+// Which exercises use weights (have sets like 3×12, 4×8 etc, not distance/hold)
+function usesWeight(ex){
+  const info=EX_INFO[ex.name]||{};
+  if(info.isHold)return false;
+  if(/m$|km$|max$/i.test(ex.sets))return false;
+  return /\d+[×x]\d/i.test(ex.sets);
+}
+
+
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function loadProjs(){return lsGet('ft_projs')||[];}
+function saveProjs(p){lsSet('ft_projs',p);}
+function loadSt(){return lsGet('ft_st')||{};}
+function saveSt(s){lsSet('ft_st',s);}
+function loadWts(pid){return lsGet('ft_wt_'+pid)||{};}
+function saveWts(pid,w){lsSet('ft_wt_'+pid,w);}
+function loadGoals(pid){return lsGet('ft_goals_'+pid)||{tr:3,kg:5000,note:''};}
+function saveGoals(pid,g){lsSet('ft_goals_'+pid,g);}
+
+var projs=[], st={};
+function sk(pid,wi,di){return pid+'_w'+wi+'_d'+di;}
+function ek(pid,wi,di,ei){return pid+'_w'+wi+'_d'+di+'_e'+ei;}
+function wk(pid,wi,di,ei,si){return pid+'_'+wi+'_'+di+'_'+ei+'_'+si;}
+
+function weekPct(pid,weeks,wi){
+  var s=st,w=weeks[wi],total=0,done=0;
+  w.days.forEach(function(d,di){d.exercises.forEach(function(_,ei){total++;if(s[ek(pid,wi,di,ei)])done++;});});
+  return total?Math.round(done/total*100):0;
+}
+
+var curPage='p-home';
+function showPage(id){
+  document.getElementById(curPage).classList.remove('on');
+  document.getElementById(id).classList.add('on');
+  curPage=id;window.scrollTo(0,0);
+}
+
+var curProjId=null,curWeekIdx=0,curDayIdx=0;
+
+function renderHome(){
+  var list=document.getElementById('proj-list');
+  if(!projs.length){
+    list.innerHTML='<div style="text-align:center;padding:40px 0;color:var(--muted);font-size:14px;line-height:2">Zatim zadne plany.<br>Pridej svuj prvni plan.</div>';
+    return;
+  }
+  list.innerHTML=projs.map(function(p){
+    var tot=p.weeks.length;
+    var doneW=p.weeks.filter(function(_,wi){return weekPct(p.id,p.weeks,wi)===100;}).length;
+    var totPct=Math.round(p.weeks.reduce(function(s,_,wi){return s+weekPct(p.id,p.weeks,wi);},0)/tot);
+    return '<div class="proj-card" onclick="openProj(\''+p.id+'\')">'+
+      '<div class="proj-emoji">'+p.emoji+'</div>'+
+      '<div class="proj-info">'+
+        '<div class="proj-name">'+p.name+'</div>'+
+        '<div class="proj-meta">'+tot+' tydnu &middot; '+doneW+' splneno</div>'+
+        '<div class="pbar"><div class="pbar-fill" style="width:'+totPct+'%"></div></div>'+
+      '</div>'+
+      '<button class="proj-edit" onclick="event.stopPropagation();openEditPlan(\''+p.id+'\')">Upravit</button>'+
+    '</div>';
+  }).join('');
+}
+
+function openProj(pid){
+  curProjId=pid;
+  var p=projs.find(function(x){return x.id===pid;});
+  document.getElementById('weeks-title').textContent=p.name;
+  renderWeeks();showPage('p-weeks');
+}
+
+function renderWeeks(){
+  var p=projs.find(function(x){return x.id===curProjId;});if(!p)return;
+  var tot=p.weeks.length;
+  var doneW=p.weeks.filter(function(_,wi){return weekPct(p.id,p.weeks,wi)===100;}).length;
+  var totPct=Math.round(p.weeks.reduce(function(s,_,wi){return s+weekPct(p.id,p.weeks,wi);},0)/tot);
+  var thisWDays=p.weeks[curWeekIdx]?p.weeks[curWeekIdx].days.filter(function(_,di){return st[sk(p.id,curWeekIdx,di)];}).length:0;
+  var html='<div class="ov-card">'+
+    '<div class="ov-label">CELKOVY POKROK</div>'+
+    '<div class="ov-row"><span class="ov-val">'+doneW+' / '+tot+' tydnu</span><span class="ov-pct">'+totPct+'%</span></div>'+
+    '<div class="pbar"><div class="pbar-fill" style="width:'+totPct+'%"></div></div>'+
+  '</div>'+
+  '<div class="stat-row">'+
+    '<div class="stat-c"><div class="stat-v" style="color:var(--green)">'+doneW+'</div><div class="stat-l">Tydnu splneno</div></div>'+
+    '<div class="stat-c"><div class="stat-v" style="color:var(--blue)">'+getTotalT(p)+'</div><div class="stat-l">Treninku</div></div>'+
+    '<div class="stat-c"><div class="stat-v" style="color:var(--amber)">'+thisWDays+'</div><div class="stat-l">Dny tento tyden</div></div>'+
+  '</div>';
+  var lastPhase='';
+  p.weeks.forEach(function(w,wi){
+    var pct=weekPct(p.id,p.weeks,wi),isDone=pct===100,isCur=wi===curWeekIdx;
+    if(w.phaseName!==lastPhase){lastPhase=w.phaseName;html+='<div class="phase-lbl">'+w.phaseName+'</div>';}
+    var nCls=isDone?'done':isCur?'active':'';
+    var nTxt=isDone?'OK':'W'+(wi+1);
+    var tCnt=w.days.filter(function(_,di){return st[sk(p.id,wi,di)];}).length;
+    html+='<div class="week-row'+(isCur?' cur':'')+'" onclick="openWeek('+wi+')">'+
+      '<div class="wnum '+nCls+'">'+nTxt+'</div>'+
+      '<div class="winfo"><div class="wname">Tyden '+w.weekNum+'</div>'+
+        '<div class="wsub">'+tCnt+'/'+w.days.length+' treninku</div>'+
+        '<div class="pbar"><div class="pbar-fill" style="width:'+pct+'%"></div></div>'+
+      '</div>'+
+      '<div class="wpct">'+pct+'%</div>'+
+    '</div>';
+  });
+  document.getElementById('weeks-content').innerHTML=html;
+}
+
+function getTotalT(p){var c=0;p.weeks.forEach(function(w,wi){w.days.forEach(function(_,di){if(st[sk(p.id,wi,di)])c++;});});return c;}
+function getTotalKg(p){
+  var total=0,ws=loadWts(p.id);
+  p.weeks.forEach(function(w,wi){w.days.forEach(function(day,di){day.exercises.forEach(function(ex,ei){
+    if(!usesWeight(ex))return;
+    var m=ex.sets.match(/(\d+)[x×](\d+)/i);
+    var sets=m?parseInt(m[1]):3,reps=m?parseInt(m[2]):10;
+    for(var si=0;si<sets;si++){var v=parseFloat(ws[wk(p.id,wi,di,ei,si)]||0);if(v>0)total+=v*reps;}
+  });});});
+  return Math.round(total);
+}
+
+function openWeek(wi){
+  curWeekIdx=wi;
+  var p=projs.find(function(x){return x.id===curProjId;});
+  document.getElementById('days-title').textContent='Tyden '+p.weeks[wi].weekNum;
+  renderDays();showPage('p-days');
+}
+
+function renderDays(){
+  var p=projs.find(function(x){return x.id===curProjId;});if(!p)return;
+  var week=p.weeks[curWeekIdx];
+  var pct=weekPct(p.id,p.weeks,curWeekIdx);
+  var html='<div style="margin-bottom:14px">'+
+    '<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px"><span>'+week.phaseName+'</span><span>'+pct+'%</span></div>'+
+    '<div class="pbar"><div class="pbar-fill" style="width:'+pct+'%"></div></div>'+
+  '</div>';
+  week.days.forEach(function(day,di){
+    var isDone=!!st[sk(p.id,curWeekIdx,di)];
+    var doneEx=day.exercises.filter(function(_,ei){return st[ek(p.id,curWeekIdx,di,ei)];}).length;
+    var dpct=day.exercises.length?Math.round(doneEx/day.exercises.length*100):0;
+    html+='<div class="day-card'+(isDone?' done':'')+'" onclick="openWorkout('+di+')">'+
+      '<div class="day-circle'+(isDone?' done':'')+'" onclick="event.stopPropagation();toggleDayDone('+di+')">'+
+        '<svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>'+
+      '</div>'+
+      '<div class="day-info"><div class="day-name">'+day.title+'</div><div class="day-sub">'+day.sub+'</div>'+
+        '<div class="day-prog-row"><div class="day-pbar"><div class="day-pfill" style="width:'+dpct+'%"></div></div>'+
+        '<span class="day-ptxt">'+doneEx+'/'+day.exercises.length+' cviku</span></div>'+
+      '</div>'+
+      '<button class="start-btn" onclick="event.stopPropagation();openWorkout('+di+')">&#9654; Start</button>'+
+    '</div>';
+  });
+  if(week.extras&&week.extras.length){
+    html+='<div class="sec-lbl" style="padding-top:8px">Doplnkove aktivity</div>';
+    week.extras.forEach(function(e){html+='<div class="extra-c"><div class="extra-t">'+e.title+'</div><div class="extra-x">'+e.text+'</div></div>';});
+  }
+  document.getElementById('days-content').innerHTML=html;
+}
+
+function toggleDayDone(di){
+  var p=projs.find(function(x){return x.id===curProjId;});
+  var k=sk(p.id,curWeekIdx,di);st[k]=!st[k];
+  p.weeks[curWeekIdx].days[di].exercises.forEach(function(_,ei){st[ek(p.id,curWeekIdx,di,ei)]=st[k];});
+  saveSt(st);renderDays();renderWeeks();
+}
+
+var wTimer=null,wSecs=0,wRunning=false;
+function openWorkout(di){
+  curDayIdx=di;
+  var p=projs.find(function(x){return x.id===curProjId;});
+  var day=p.weeks[curWeekIdx].days[di];
+  document.getElementById('workout-title').textContent=day.title+': '+day.sub;
+  wSecs=0;wRunning=true;clearInterval(wTimer);
+  wTimer=setInterval(function(){if(wRunning){wSecs++;updateWT();}},1000);
+  renderWorkout();showPage('p-workout');
+}
+function stopTimer(){clearInterval(wTimer);wRunning=false;}
+function toggleTimer(){wRunning=!wRunning;var ic=document.getElementById('pause-icon');ic.innerHTML=wRunning?'<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>':'<polygon points="5,3 19,12 5,21"/>';}
+function pad2(n){return n<10?'0'+n:''+n;}
+function updateWT(){var h=Math.floor(wSecs/3600),m=Math.floor((wSecs%3600)/60),s=wSecs%60;var el=document.getElementById('wt-display');if(el)el.textContent=pad2(h)+':'+pad2(m)+':'+pad2(s);}
+function finishWorkout(){stopTimer();showPage('p-days');renderDays();renderWeeks();}
+
+function renderWorkout(){
+  var p=projs.find(function(x){return x.id===curProjId;});if(!p)return;
+  var day=p.weeks[curWeekIdx].days[curDayIdx];
+  var ws=loadWts(p.id);
+  var doneC=day.exercises.filter(function(_,ei){return st[ek(p.id,curWeekIdx,curDayIdx,ei)];}).length;
+  var pct=day.exercises.length?Math.round(doneC/day.exercises.length*100):0;
+  document.getElementById('wo-pct').textContent=pct+'%';
+  document.getElementById('wo-pbar').style.width=pct+'%';
+  var html='';
+  day.exercises.forEach(function(ex,ei){
+    var exDone=!!st[ek(p.id,curWeekIdx,curDayIdx,ei)];
+    var info=EX_INFO[ex.name]||{};
+    var isHold=!!info.isHold;
+    var hw=usesWeight(ex);
+    var m=ex.sets.match(/(\d+)[x×](\d+)/i);
+    var numS=hw?(m?parseInt(m[1]):3):0;
+    var lastW='';
+    for(var wi2=curWeekIdx-1;wi2>=0&&!lastW;wi2--){
+      var wk2=p.weeks[wi2];
+      for(var di2=0;di2<wk2.days.length&&!lastW;di2++){
+        for(var ei2=0;ei2<wk2.days[di2].exercises.length&&!lastW;ei2++){
+          if(wk2.days[di2].exercises[ei2].name===ex.name){var v2=ws[wk(p.id,wi2,di2,ei2,0)];if(v2)lastW=v2;}
+        }
+      }
+    }
+    var esc=ex.name.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+    html+='<div class="ex-card">'+
+      '<div class="ex-top">'+
+        '<div class="ex-icon">'+getIcon(ex.name)+'</div>'+
+        '<div class="ex-info"><div class="ex-name">'+ex.name+'</div><div class="ex-sets-lbl">'+ex.sets+'</div></div>'+
+        '<div class="ex-check'+(exDone?' done':'')+'" onclick="toggleEx('+ei+')"><svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg></div>'+
+      '</div>';
+    if(hw&&numS>0){
+      html+='<div class="weights-grid">';
+      for(var si=0;si<numS;si++){
+        var sv=ws[wk(p.id,curWeekIdx,curDayIdx,ei,si)]||'';
+        html+='<div class="w-cell"><div class="w-cell-lbl">Serie '+(si+1)+'</div>'+
+          '<input class="w-input" type="number" min="0" max="999" step="0.5" value="'+sv+'" placeholder="'+(lastW||'-')+'" data-pid="'+p.id+'" data-wi="'+curWeekIdx+'" data-di="'+curDayIdx+'" data-ei="'+ei+'" data-si="'+si+'" onchange="saveW(this)" onblur="saveW(this)">'+
+          '<div class="w-unit">kg</div></div>';
+      }
+      html+='</div>';
+    }
+    html+='<div class="ex-actions">';
+    if(!isHold){
+      html+='<button class="serie-btn'+(exDone?' done':'')+'" onclick="serieDone('+ei+')">'+
+        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20,6 9,17 4,12"/></svg> Serie hotova - odpocinek</button>';
+    }else{
+      html+='<button class="hold-btn" onclick="openHold(\''+esc+'\',\''+ex.sets+'\','+(info.holdSeconds||35)+')">&#9201; Odpoced '+(info.holdSeconds||35)+'s</button>';
+    }
+    html+='<button class="info-btn" onclick="openInfo(\''+esc+'\')">?</button>';
+    html+='</div></div>';
+  });
+  document.getElementById('workout-content').innerHTML=html;
+}
+
+function saveW(inp){var p=projs.find(function(x){return x.id===inp.dataset.pid;});var ws=loadWts(p.id);ws[wk(p.id,inp.dataset.wi,inp.dataset.di,inp.dataset.ei,inp.dataset.si)]=inp.value;saveWts(p.id,ws);}
+function toggleEx(ei){var p=projs.find(function(x){return x.id===curProjId;});var k=ek(p.id,curWeekIdx,curDayIdx,ei);st[k]=!st[k];var day=p.weeks[curWeekIdx].days[curDayIdx];st[sk(p.id,curWeekIdx,curDayIdx)]=day.exercises.every(function(_,i){return st[ek(p.id,curWeekIdx,curDayIdx,i)];});saveSt(st);renderWorkout();}
+function serieDone(ei){var p=projs.find(function(x){return x.id===curProjId;});st[ek(p.id,curWeekIdx,curDayIdx,ei)]=true;var day=p.weeks[curWeekIdx].days[curDayIdx];st[sk(p.id,curWeekIdx,curDayIdx)]=day.exercises.every(function(_,i){return st[ek(p.id,curWeekIdx,curDayIdx,i)];});saveSt(st);openRest();renderWorkout();}
+
+var RC=2*Math.PI*78,rDur=90,rRem=90,rRun=false,rInt=null;
+function openRest(){document.getElementById('rest-ov').classList.add('on');resetRest();toggleRest();}
+function closeRest(){clearInterval(rInt);rRun=false;document.getElementById('rest-ov').classList.remove('on');}
+function setRest(s){rDur=s;rRem=s;rRun=false;clearInterval(rInt);document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.toggle('on',(s===60&&b.textContent==='60s')||(s===90&&b.textContent==='90s')||(s===120&&b.textContent==='2 min')||(s===180&&b.textContent==='3 min'));});document.getElementById('rest-play').innerHTML='&#9654; Start';updRest();}
+function toggleRest(){if(rRun){clearInterval(rInt);rRun=false;document.getElementById('rest-play').innerHTML='&#9654; Start';}else{if(rRem<=0)rRem=rDur;rRun=true;document.getElementById('rest-play').innerHTML='&#9646;&#9646; Pauza';rInt=setInterval(function(){rRem--;if(rRem<=0){rRem=0;clearInterval(rInt);rRun=false;document.getElementById('rest-play').innerHTML='&#9654; Start';if('vibrate'in navigator)navigator.vibrate([200,100,200]);}updRest();},1000);}}
+function resetRest(){clearInterval(rInt);rRun=false;rRem=rDur;document.getElementById('rest-play').innerHTML='&#9654; Start';updRest();}
+function updRest(){var m=Math.floor(rRem/60),s=rRem%60;document.getElementById('rest-time').textContent=m+':'+(s<10?'0':'')+s;document.getElementById('rest-arc').style.strokeDashoffset=RC*(1-(rDur>0?rRem/rDur:0));document.getElementById('rest-arc').classList.toggle('low',rRem<=10&&rRem>0);}
+
+var HC=490.09,hDur=35,hRem=35,hRun=false,hInt=null;
+function openHold(name,sets,secs){hDur=secs;hRem=secs;hRun=false;clearInterval(hInt);document.getElementById('hold-title').textContent=name;document.getElementById('hold-status').textContent='Stiskni start';document.getElementById('hold-play').innerHTML='&#9654; Start';document.getElementById('hold-arc').style.stroke='var(--amber)';document.getElementById('hold-ov').classList.add('on');updHold();}
+function closeHold(){clearInterval(hInt);hRun=false;document.getElementById('hold-ov').classList.remove('on');}
+function toggleHold(){if(hRun){clearInterval(hInt);hRun=false;document.getElementById('hold-play').innerHTML='&#9654; Pokracovat';document.getElementById('hold-status').textContent='Pozastaveno';}else{if(hRem<=0)hRem=hDur;hRun=true;document.getElementById('hold-play').innerHTML='&#9646;&#9646; Pauza';document.getElementById('hold-status').textContent='Drz! Vydrzis!';hInt=setInterval(function(){hRem--;if(hRem<=0){hRem=0;clearInterval(hInt);hRun=false;document.getElementById('hold-play').innerHTML='Hotovo!';document.getElementById('hold-status').textContent='Vyborne!';document.getElementById('hold-arc').style.stroke='var(--green)';if('vibrate'in navigator)navigator.vibrate([300,100,300]);}updHold();},1000);}}
+function updHold(){document.getElementById('hold-time').textContent=hRem;document.getElementById('hold-arc').style.strokeDashoffset=HC*(1-(hDur>0?hRem/hDur:0));}
+
+function openInfo(name){var info=EX_INFO[name];if(!info)return;document.getElementById('info-name').textContent=name;document.getElementById('info-muscle').textContent=info.muscle||'';document.getElementById('info-desc').textContent=info.desc||'';document.getElementById('info-steps').innerHTML=(info.steps||[]).map(function(s,i){return '<div class="info-step"><div class="info-num">'+(i+1)+'</div><span>'+s+'</span></div>';}).join('');var tip=document.getElementById('info-tip');tip.innerHTML=info.tips?'<b>Tip:</b> '+info.tips:'';tip.style.display=info.tips?'':'none';var yt=document.getElementById('info-yt');yt.href=info.video||'#';yt.style.display=info.video?'flex':'none';document.getElementById('info-bg').classList.add('on');}
+function closeInfo(e){if(!e||e.target===document.getElementById('info-bg'))document.getElementById('info-bg').classList.remove('on');}
+
+var dashTab='overview';
+function setDashTab(t){dashTab=t;renderDash();}
+function renderDash(){
+  if(!projs.length){document.getElementById('dash-content').innerHTML='<div style="padding:40px 0;text-align:center;color:var(--muted)">Nejdrive vytvor plan.</div>';return;}
+  var p=projs.find(function(x){return x.id===curProjId;})||projs[0];
+  if(!curProjId)curProjId=p.id;
+  var doneW=p.weeks.filter(function(_,wi){return weekPct(p.id,p.weeks,wi)===100;}).length;
+  var totT=getTotalT(p),totKg=getTotalKg(p);
+  var html='<div class="dash-tabs"><button class="d-tab'+(dashTab==='overview'?' on':'')+'" onclick="setDashTab(\'overview\')">Prehled</button><button class="d-tab'+(dashTab==='goals'?' on':'')+'" onclick="setDashTab(\'goals\')">Cile</button></div>';
+  if(dashTab==='overview'){
+    var cells=p.weeks.map(function(_,wi){var pct=weekPct(p.id,p.weeks,wi);var cls=wi===curWeekIdx?'a':pct===100?'d':pct>0?'p':'';return '<div class="act-cell '+cls+'"></div>';}).join('');
+    var lbls=p.weeks.map(function(_,wi){return '<div class="act-l">W'+(wi+1)+'</div>';}).join('');
+    html+='<div class="dash-stat-grid"><div class="ds-c"><div class="ds-v" style="color:var(--green)">'+doneW+'</div><div class="ds-l">Tydnu splneno</div></div><div class="ds-c"><div class="ds-v" style="color:var(--blue)">'+totT+'</div><div class="ds-l">Treninku</div></div><div class="ds-c"><div class="ds-v" style="color:var(--amber)">'+(totKg>=1000?(totKg/1000).toFixed(1)+'k':totKg)+'</div><div class="ds-l">Kg zdvizeno</div></div></div><div style="font-size:14px;font-weight:700;margin-bottom:10px">'+p.name+'</div><div class="act-grid">'+cells+'</div><div class="act-lbls">'+lbls+'</div>';
+  }else{
+    var goals=loadGoals(p.id);
+    var thisW=p.weeks[curWeekIdx]?p.weeks[curWeekIdx].days.filter(function(_,di){return st[sk(p.id,curWeekIdx,di)];}).length:0;
+    var tPct=Math.min(100,Math.round(thisW/goals.tr*100));
+    var kPct=Math.min(100,Math.round(totKg/goals.kg*100));
+    html+='<div class="goal-c"><div class="goal-hdr"><span class="goal-name">Treninky tento tyden</span><span class="goal-val">'+thisW+' / '+goals.tr+'</span></div><div class="goal-bar"><div class="goal-fill" style="width:'+tPct+'%;background:var(--blue)"></div></div><div class="goal-edit"><span style="font-size:12px;color:var(--muted)">Cil:</span><input class="g-inp" id="g-tr" type="number" min="1" max="7" value="'+goals.tr+'"><span style="font-size:12px;color:var(--muted)">x tydne</span><button class="g-save" onclick="saveGoal(\'tr\')">Ulozit</button></div></div>'+
+    '<div class="goal-c"><div class="goal-hdr"><span class="goal-name">Celkem kg zdvizeno</span><span class="goal-val">'+totKg+' / '+goals.kg+'</span></div><div class="goal-bar"><div class="goal-fill" style="width:'+kPct+'%;background:var(--amber)"></div></div><div class="goal-edit"><span style="font-size:12px;color:var(--muted)">Cil:</span><input class="g-inp" id="g-kg" type="number" min="100" value="'+goals.kg+'" style="width:80px"><span style="font-size:12px;color:var(--muted)">kg</span><button class="g-save" onclick="saveGoal(\'kg\')">Ulozit</button></div></div>'+
+    '<div class="goal-c"><div class="goal-hdr"><span class="goal-name">Poznamka / motivace</span></div><textarea class="g-note" id="g-note" placeholder="Napis si cil..." onblur="saveGoalNote()">'+（goals.note||'')+'</textarea></div>';
+  }
+  document.getElementById('dash-content').innerHTML=html;
+}
+function saveGoal(t){var p=projs.find(function(x){return x.id===curProjId;})||projs[0];var goals=loadGoals(p.id);if(t==='tr'){var v=parseInt(document.getElementById('g-tr').value);if(v>0)goals.tr=v;}if(t==='kg'){var v=parseInt(document.getElementById('g-kg').value);if(v>0)goals.kg=v;}saveGoals(p.id,goals);renderDash();}
+function saveGoalNote(){var p=projs.find(function(x){return x.id===curProjId;})||projs[0];var goals=loadGoals(p.id);var el=document.getElementById('g-note');if(el)goals.note=el.value;saveGoals(p.id,goals);}
+
+var selEmoji2='💪';
+function openNewProj(){selEmoji2='💪';document.getElementById('np-name').value='';document.getElementById('np-weeks').value='16';document.getElementById('np-tmpl').value='default';document.getElementById('np-create').disabled=true;document.querySelectorAll('.emoji-o').forEach(function(e,i){e.classList.toggle('sel',i===0);});document.getElementById('np-bg').classList.add('on');}
+function closeNP(e){if(!e||e.target===document.getElementById('np-bg'))document.getElementById('np-bg').classList.remove('on');}
+function selEmojiClick(el){document.querySelectorAll('.emoji-o').forEach(function(e){e.classList.remove('sel');});el.classList.add('sel');selEmoji2=el.textContent;}
+function createProj(){var name=document.getElementById('np-name').value.trim();if(!name)return;var n=parseInt(document.getElementById('np-weeks').value)||16;var t=document.getElementById('np-tmpl').value;var weeks=t==='empty'?buildEmpty(n):buildDefaultWeeks(n);var p={id:'proj_'+Date.now(),name:name,emoji:selEmoji2,weeks:weeks,createdAt:new Date().toISOString()};projs.push(p);saveProjs(projs);closeNP();renderHome();}
+function buildEmpty(n){return Array.from({length:n},function(_,i){return{weekNum:i+1,phaseName:'Faze 1',days:[{title:'Den A',sub:'Trenink',exercises:[{name:'Cvik 1',sets:'3x10'}]}],extras:[]};});}
+
+var epPid=null,epWi=0,epDraft=null;
+function openEditPlan(pid){epPid=pid;epWi=0;var p=projs.find(function(x){return x.id===pid;});document.getElementById('ep-title').textContent='Upravit: '+p.name;loadEpW(0);document.getElementById('ep-bg').classList.add('on');}
+function closeEP(e){if(!e||e.target===document.getElementById('ep-bg'))document.getElementById('ep-bg').classList.remove('on');}
+function loadEpW(wi){epWi=wi;var p=projs.find(function(x){return x.id===epPid;});epDraft=JSON.parse(JSON.stringify(p.weeks[wi]));document.getElementById('ep-lbl').textContent='Tyden '+p.weeks[wi].weekNum+' / '+p.weeks.length;document.getElementById('ep-phase').value=p.weeks[wi].phaseName||'';document.getElementById('ep-prev').disabled=wi===0;document.getElementById('ep-next').disabled=wi===p.weeks.length-1;renderEpDays();}
+function epNav(d){saveEpDraft();loadEpW(epWi+d);}
+function escH(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function renderEpDays(){var html='';epDraft.days.forEach(function(day,di){html+='<div class="ep-day"><div class="ep-day-hdr"><input class="f-inp" style="flex:1;font-size:13px;padding:8px 10px" value="'+escH(day.title)+'" placeholder="Den A" oninput="epDraft.days['+di+'].title=this.value"><input class="f-inp" style="flex:2;font-size:13px;padding:8px 10px" value="'+escH(day.sub)+'" placeholder="Cele telo..." oninput="epDraft.days['+di+'].sub=this.value"><button class="ep-rm" onclick="epDraft.days.splice('+di+',1);renderEpDays()">X</button></div>';day.exercises.forEach(function(ex,ei){html+='<div class="ep-ex-row"><input class="f-inp" style="flex:2;font-size:12px;padding:7px 9px" value="'+escH(ex.name)+'" placeholder="Nazev cviku" oninput="epDraft.days['+di+'].exercises['+ei+'].name=this.value"><input class="f-inp" style="width:66px;font-size:12px;padding:7px 9px;font-family:monospace" value="'+escH(ex.sets)+'" placeholder="3x12" oninput="epDraft.days['+di+'].exercises['+ei+'].sets=this.value"><button class="ep-ex-rm" onclick="epDraft.days['+di+'].exercises.splice('+ei+',1);renderEpDays()">X</button></div>';});html+='<button class="ep-add" onclick="epDraft.days['+di+'].exercises.push({name:\'\',sets:\'3x10\'});renderEpDays()">+ pridat cvik</button></div>';});document.getElementById('ep-days').innerHTML=html;}
+function epAddDay(){epDraft.days.push({title:'Den '+(epDraft.days.length+1),sub:'',exercises:[{name:'',sets:'3x10'}]});renderEpDays();}
+function saveEpDraft(){epDraft.phaseName=document.getElementById('ep-phase').value||'Faze 1';var p=projs.find(function(x){return x.id===epPid;});p.weeks[epWi]=JSON.parse(JSON.stringify(epDraft));}
+function saveEP(){saveEpDraft();saveProjs(projs);if(curProjId===epPid){renderDays();renderWeeks();}var btn=document.getElementById('ep-save-btn');btn.textContent='Ulozeno!';setTimeout(function(){btn.textContent='Ulozit tyden';},1500);}
+
+function clearAll(){if(confirm('Opravdu smazat vsechna data?')){Object.keys(localStorage).filter(function(k){return k.startsWith('ft_');}).forEach(function(k){localStorage.removeItem(k);});projs=[];st={};curProjId=null;renderHome();showPage('p-home');}}
+
+// INIT
+projs = loadProjs();
+st = loadSt();
+var hasOrig = projs.some(function(p){return p.id==='proj_original';});
+if(!hasOrig){
+  var orig = buildOriginalPlan();
+  projs.unshift(orig);
+  saveProjs(projs);
+}
+renderHome();
+
+</script>
+</body>
+</html>
